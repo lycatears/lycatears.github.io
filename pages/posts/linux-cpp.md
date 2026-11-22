@@ -132,3 +132,4 @@ $ ls -l /proc/$(pgrep -f train.py)/fd  # 它打开了哪些文件/端口
 | SIGSEGV | 11   | 非法内存访问              | 能（不推荐） | 崩溃，交给 core dump/gdb |
 | SIGPIPE | 13   | 往已关闭的管道/套接字写入 | 能           | 网络服务通常忽略它       |
 
+### 管道与重定向

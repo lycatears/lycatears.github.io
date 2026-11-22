@@ -290,6 +290,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/posts/low-precision-formats': RouteRecordInfo<
+      '/posts/low-precision-formats',
+      '/posts/low-precision-formats',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/low-precision-training-survey': RouteRecordInfo<
       '/posts/low-precision-training-survey',
       '/posts/low-precision-training-survey',
@@ -825,6 +832,14 @@ declare module 'vue-router/auto-routes' {
     'pages/posts/linux-cpp.md': {
       routes:
         | '/posts/linux-cpp'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/posts/low-precision-formats.md': {
+      routes:
+        | '/posts/low-precision-formats'
       views:
         | never
       pathParamNames:
