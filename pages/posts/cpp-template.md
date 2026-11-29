@@ -499,7 +499,165 @@ reduction over `T` should accumulate into, using the same tables as `at::acc_typ
 > ```
 
 ## 可变参数模板
+参数数量还没确定时，我们需要表示“一串类型”和“一串对应的值”。C++ 用**参数包**表示这种序列：
+```cpp
+template<class... Args>
+void inspect(Args... args);
+```
+`Args` 是模板类型参数包，`args` 是函数参数包。它们**不是**一个 `std::vector`：每个位置可以有不同类型，数量在编译时确定。传入 `1, 2.0, 'x'`，类型包相当于 `int, double, char`。
 
+单独一个包不能当成一个普通值来用。需要在允许展开的位置加上 `...`：
+```cpp
+template<class F, class... Args>
+decltype(auto) launch(F&& function, Args&&... args) {
+    return std::forward<F>(function)(std::forward<Args>(args)...);
+}
+```
+### 声明参数包
+展开符号 `...` 的位置由当前的语法结构决定，不能简单说成“永远放在包名后面”。先看同一个函数中的三个位置：
+
+```cpp
+template<class... Args>           // 声明类型参数包 Args
+void inspect(Args&&... args) {    // 声明函数参数包 args，同时展开 Args
+    consume(args...);            // 使用已有的 args，展开为调用实参
+}
+```
+- 在参数包的 **声明** 中，`template<class... Args>` 中的 `class...` 声明了类型参数包，Args 是包的名字。它标记“这是一包参数”。
+- 在 `Args&&... args` 这种普通函数形参**声明**中，省略号写在形参名 args 之前。整个声明表达的是“一包参数，每项都用对应的 Args 类型组成 `&&` 形参”。它同时声明函数参数包 args，并按类型包 Args 展开形参声明。
+
+例如，用两个右值调用 `inspect(1, 2.0)`，对应的具体形参可以想象成：
+
+```cpp
+// 只表示实例化后的形状，arg0、arg1 是便于理解的名称：
+void inspect(int&& arg0, double&& arg1);
+```
+
+形参中的 `const Args&... args` 同理，每项得到一个对应类型的 const 引用。若不需要名字，也可以省略写成 `const Args&...`。空格在哪里不改变这些写法的含义，`class... Args` 与 `class ...Args` 等价；`Args&&... args` 与 `Args&& ...args` 等价。重要的是语法位置，不是省略号在排版上贴着哪个单词。
+### 使用参数包
+使用参数包时，先确定每一项要重复什么，再把 `...` 放在对应模式后面。在本章常见的模板实参列表、函数调用实参列表中，包展开可以按“**模式 + `...`**”来读。模式是每次取出包中一个位置后，要重复形成的那一项。
+| 使用形式                               | 每项的模式                        | 展开后放进哪里                      |
+| -------------------------------------- | --------------------------------- | ----------------------------------- |
+| `std::tuple<Args...>`                  | 类型 `Args`                       | tuple 的模板实参列表                |
+| `consume(args...)`                     | 表达式 `args`                     | consume 的调用实参列表              |
+| `consume(&args...)`                    | 表达式 `&args`                    | 每个参数的地址组成的实参列表        |
+| `consume(twice(args)...)`              | 表达式 `twice(args)`              | 每个参数各调用一次 twice 的结果列表 |
+| `consume(std::forward<Args>(args)...)` | 表达式 `std::forward<Args>(args)` | 每个参数转发后的实参列表            |
+
+例如 `consume(twice(args)...)` 在有三个参数时，形状相当于：
+
+```cpp
+consume(twice(arg0), twice(arg1), twice(arg2));
+```
+
+这里省略号在 `twice(args)` 外面，因此重复的是整个调用，不是把多个实参交给同一次 `twice` 调用。对比两种省略号的位置：
+
+```cpp
+consume(twice(args)...); // 多次调用 twice，每次传入一个实参
+consume(twice(args...)); // 调用一次 twice，向它传入展开后的所有实参
+```
+
+第二行只有在 `twice` 能接受这些实参时才合法。两种形式表示不同的调用结构，省略号不能互换位置。注意这里的示例不考虑函数副作用，多个 `twice` 调用不一定是从左到右执行的。
+
+类型列表中也具有类似的规则：
+
+```cpp
+template<class... Args>
+using Flat = std::tuple<Args...>;
+
+template<class... Args>
+using Wrapped = std::tuple<std::tuple<Args>...>;
+```
+
+对于类型包 `int, double`，`Flat` 得到 `std::tuple<int, double>`；`Wrapped` 的重复模式是 `std::tuple<Args>`，所以得到 `std::tuple<std::tuple<int>, std::tuple<double>>`，两者的元素结构不同。
+
+同一个模式可以包含多个包，比如 `std::forward<Args>(args)...` 的模式中，就同时出现了类型包 `Args` 和参数包 `args`。展开后的形式是这样匹配的：
+```cpp
+std::forward<Arg0>(arg0), std::forward<Arg1>(arg1), ...
+```
+这里同一个模式中，展开中涉及到的包必须长度相同，编译器不会为两个包进行两两匹配组合，而是按照“下标”一一对应的。因此不能写成 `std::forward<Args...>(args...)`，这样会把所有类型参数都提供给模板，把所有实参都传递给形参，而 `std::forward` 只能接收一个类型参数+一个实参。
+
+现在我们就能看懂上面的那个任务包装器了：
+```cpp
+template<class F, class... Args>
+decltype(auto) launch(F&& function, Args&&... args) {
+    return std::forward<F>(function)(std::forward<Args>(args)...);
+}
+```
+假设传入缩放函数（这里的函数是广义上的，比如函数指针、函数引用、lambda等都包括）`scale`，它具有两个浮点型形参，传入实参 `2.0, 1.0`，则展开后可以认为是：
+```cpp
+std::forward<F>(function)(std::forward<float>(arg0), std::forward<float>(arg1));
+```
+这里的函数对象 `function` 自身也被转发，它可以根据左值/右值的不同选择不同实现：
+```cpp
+struct Task {
+    void operator()(int) & {
+        std::cout << "左值任务对象\n";
+    }
+
+    void operator()(int) && {
+        std::cout << "右值任务对象\n";
+    }
+};
+```
+如果是空包（也就是不传入形参），调用就会自然地变成 `function()`，不用专门重载一个无参版本。
+### sizeof
+`sizeof...(Args)` 返回类型包中元素的数量，与 `sizeof(T)` 的字节数完全不同。它有自己的固定语法：省略号在 sizeof 后面，括号中写包名，不写成 `sizeof(Args...)`。它返回的是一个计数，不是向外层调用提供一串实参。例如：
+```cpp
+template<class... Args>
+constexpr std::size_t argument_count(const Args&...) {
+    return sizeof...(Args);
+}
+```
+`constexpr` 表示函数在满足条件时可在常量表达式中求值，但不是必须每次调用都在编译期执行。这里 `static_assert(argument_count(1, 2.0, 'x') == 3)` 是成立的。
+
+参数包不能像运行时数组那样用一个普通下标变量访问。需要逐个处理时有几种方式：把包展开到函数调用中；递归地拿出第一个参数，然后处理剩余包；或者用折叠表达式。
+
+以下演示可变参数模板的代码可以顺利通过编译：
+```cpp
+template<class... Args>
+using Flat = std::tuple<Args...>;
+
+template<class... Args>
+using Wrapped = std::tuple<std::tuple<Args>...>;
+
+int twice(int value) { return value * 2; }
+
+template<class... Args>
+auto twice_all(Args... args) {
+    // 被重复的模式是整个 twice(args) 表达式.
+    return std::make_tuple(twice(args)...);
+}
+
+template<class F, class... Args>
+decltype(auto) launch(F&& function, Args&&... args) {
+    return std::forward<F>(function)(std::forward<Args>(args)...);
+}
+
+template<class... Args>
+constexpr std::size_t argument_count(const Args&...) { return sizeof...(Args); }
+
+int main() {
+    static_assert(std::is_same_v<Flat<int, double>, std::tuple<int, double>>);
+    static_assert(std::is_same_v<Wrapped<int, double>,
+                                std::tuple<std::tuple<int>, std::tuple<double>>>);
+    assert(twice_all(1, 2, 3) == std::make_tuple(2, 4, 6));
+    static_assert(std::is_same_v<decltype(twice_all()), std::tuple<>>);
+    // 空包，传递给 twice_all 的也是空包，因此 make_tuple 是空参数
+    const auto scale = [](float value, float factor) { return value * factor; };
+    const auto ready = [] { return 7; };
+    const float result = launch(scale, 3.0F, 2.0F);
+    assert(result == 6.0F);
+    assert(launch(ready) == 7);
+    int writes = 0;
+    launch([](int& count) { ++count; }, writes);
+    assert(writes == 1);
+    static_assert(argument_count(1, 2.0, 'x') == 3);
+    static_assert(argument_count() == 0);
+    std::cout << "scaled: " << result << '\n'; // 6
+    std::cout << "zero-arg task: " << launch(ready) << '\n'; // 7
+    std::cout << "writes: " << writes << '\n'; // 1
+}
+```
 ## 折叠表达式
 
 ## if constexpr

@@ -283,6 +283,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/posts/linear-algebra-review': RouteRecordInfo<
+      '/posts/linear-algebra-review',
+      '/posts/linear-algebra-review',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/linux-cpp': RouteRecordInfo<
       '/posts/linux-cpp',
       '/posts/linux-cpp',
@@ -342,6 +349,13 @@ declare module 'vue-router/auto-routes' {
     '/posts/oop-test-paper': RouteRecordInfo<
       '/posts/oop-test-paper',
       '/posts/oop-test-paper',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/physical-ai': RouteRecordInfo<
+      '/posts/physical-ai',
+      '/posts/physical-ai',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -829,6 +843,14 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/posts/linear-algebra-review.md': {
+      routes:
+        | '/posts/linear-algebra-review'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/posts/linux-cpp.md': {
       routes:
         | '/posts/linux-cpp'
@@ -896,6 +918,14 @@ declare module 'vue-router/auto-routes' {
     'pages/posts/oop-test-paper.md': {
       routes:
         | '/posts/oop-test-paper'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/posts/physical-ai.md': {
+      routes:
+        | '/posts/physical-ai'
       views:
         | never
       pathParamNames:

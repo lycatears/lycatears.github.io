@@ -2,6 +2,7 @@
 layout: post
 title: 常见的低精度浮点数格式
 date: 2026-11-22 00:27:09
+cover: https://pic.lycatears.space/i/AfZQrMVJ
 categories: 科研
 excerpt: 量子化的世界
 tags:

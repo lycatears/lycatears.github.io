@@ -2,6 +2,7 @@
 layout: post
 title: Linux C++ 快速入门
 date: 2026-11-15 23:29:05
+cover: https://pic.lycatears.space/i/Q0dinn3U
 categories: 学习
 tags:
   - 学习
