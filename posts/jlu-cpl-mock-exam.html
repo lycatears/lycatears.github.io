@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html  lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.ico">
+    <script>
+    ;(function () {
+      const prefersDark =
+        window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+      const setting = localStorage.getItem('vueuse-color-scheme') || 'auto'
+      if (setting === 'dark' || (prefersDark && setting !== 'light'))
+        document.documentElement.classList.toggle('dark', true)
+    })()
+    </script>
+  <style type="text/css">
+    :root { color-scheme: light dark; --va-c-bg: #fff; }
+    html.dark { --va-c-bg: #000; }
+    html { background-color: var(--va-c-bg); }
+  </style><style id="valaxy-fouc">body{opacity:0!important}</style><style>body{transition:opacity .15s ease}</style><noscript><style>body{opacity:1!important}</style></noscript><script>(function foucGuardScript(maxDuration) {
+  var done = 0;
+  function reveal() {
+    if (done) return;
+    done = 1;
+    var s = document.getElementById("valaxy-fouc");
+    if (s) s.remove();
+  }
+  function check() {
+    var links = document.querySelectorAll('link[rel="stylesheet"]');
+    for (var i = 0; i < links.length; i++) {
+      if (!links[i].sheet) return;
+    }
+    reveal();
+  }
+  new MutationObserver(check).observe(document.head, {
+    childList: true,
+    attributes: true,
+    attributeFilter: ["media", "rel"]
+  });
+  addEventListener("load", reveal);
+  if (maxDuration)
+    setTimeout(reveal, maxDuration);
+})(5000)</script>
+    <script>
+    const locale = localStorage.getItem('valaxy-locale') || 'zh-CN';
+    document.documentElement.setAttribute('lang', locale);
+    </script>
+    
+  <script type="module" crossorigin src="/assets/index.BoHQlWLf.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime.Dd_uD5pT.js">
+  <link rel="modulepreload" crossorigin href="/assets/framework.BB1I53ao.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/vue-i18n.CwiH81yY.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/vue-router.2ib8qFbf.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/dayjs.Dt3Z1qpF.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/pinia.DgW5CFca.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/@vueuse/motion.CPqeBsZZ.js">
+  <link rel="modulepreload" crossorigin href="/assets/theme.pTdV1idn.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunks/nprogress.D0NmRjEF.js">
+  <link rel="stylesheet" crossorigin href="/assets/style.DtpBnjeC.css">
+<link rel="preload" href="/assets/KaTeX_AMS-Regular.BQhdFMY1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_AMS-Regular.DMm9YOAa.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Caligraphic-Bold.Dq_IR9rO.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Caligraphic-Bold.BEiXGLvX.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Caligraphic-Regular.Di6jR-x-.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Caligraphic-Regular.CTRA-rTL.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Fraktur-Bold.CL6g_b3V.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Fraktur-Bold.BsDP51OF.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Fraktur-Regular.CTYiF6lA.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Fraktur-Regular.Dxdc4cR9.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Main-Bold.Cx986IdX.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Main-Bold.Jm3AIy58.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Main-BoldItalic.DxDJ3AOS.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Main-BoldItalic.SpSLRI95.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Main-Italic.NWA7e6Wa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Main-Italic.BMLOBm91.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Main-Regular.B22Nviop.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Main-Regular.Dr94JaBh.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Math-BoldItalic.CZnvNsCZ.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Math-BoldItalic.iY-2wyZ7.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Math-Italic.t53AETM-.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Math-Italic.DA0__PXp.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_SansSerif-Bold.D1sUS0GD.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_SansSerif-Bold.DbIhKOiC.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_SansSerif-Italic.C3H0VqGB.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_SansSerif-Italic.DN2j7dab.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_SansSerif-Regular.DDBCnlJ7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_SansSerif-Regular.CS6fqUqJ.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Script-Regular.D3wIWfF6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Script-Regular.D5yQViql.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Size1-Regular.mCD8mA8B.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Size1-Regular.C195tn64.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Size2-Regular.Dy4dx90m.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Size2-Regular.oD1tc_U0.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Size3-Regular.CTq5MqoE.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Size4-Regular.Dl5lxZxV.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Size4-Regular.BF-4gkZK.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Typewriter-Regular.CO6r4hn1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/KaTeX_Typewriter-Regular.C0xS9mPB.woff" as="font" type="font/woff" crossorigin>
+<link rel="modulepreload" crossorigin href="/assets/theme.pTdV1idn.js">
+<link rel="preload" href="/assets/none.DLM1AMsD.jpg" as="image">
+<link rel="preload" href="/assets/bg-img.kXdNMxcF.jpg" as="image">
+<link rel="preload" href="/assets/sidebar-bg-img.mp54gEws.webp" as="image">
+<link rel="modulepreload" crossorigin href="/assets/jlu-cpl-mock-exam.DnbdTCt-.js">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吉林大学《程序设计基础》模拟考试系统 - 韶华未既</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&display=swap">
+<meta property="og:locale:alternate" content="en">
+<meta name="description" content="天才少女洛樱！">
+<meta property="og:description" content="拯救你的上机考试">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:site_name" content="韶华未既">
+<meta property="og:title" content="吉林大学《程序设计基础》模拟考试系统">
+<meta property="og:image" content="https://pic.lycatears.space/i/UdhtR08G">
+<meta property="og:image:alt" content="吉林大学《程序设计基础》模拟考试系统">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lycatears.github.io/posts/jlu-cpl-mock-exam">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="拯救你的上机考试">
+<meta name="twitter:image" content="https://pic.lycatears.space/i/UdhtR08G">
+<meta name="twitter:title" content="吉林大学《程序设计基础》模拟考试系统">
+<link rel="icon" href="/favicon.ico" type="image/png">
+<meta name="generator" content="Valaxy 1.1.0">
+<link rel="canonical" href="https://lycatears.github.io/posts/jlu-cpl-mock-exam">
+<meta name="theme-color" content="#fff">
+<meta name="msapplication-TileColor" content="#fff">
+</head>
+<body>
+  <div id="app"><!--[--><!--[--><!--[--><!--v-if--><div class="yun-page-header-gradient"></div><div class="yun-nav-menu z-$yun-z-nav-menu fixed bg-transparent" data-v-e55f25bb><!--  --><div class="inline-flex justify-start items-center flex-1" data-v-e55f25bb><button type="button" class="vt-hamburger menu-btn sidebar-toggle leading-4 size-12 lg:hidden!" aria-label="mobile navigation" aria-expanded="false" inline-flex cursor="pointer" hover="bg-white/80 dark:bg-black/80" z="$yun-z-menu-btn" data-v-e55f25bb><span class="vt-hamburger-container"><span class="vt-hamburger-top"></span><span class="vt-hamburger-middle"></span><span class="vt-hamburger-bottom"></span></span></button><a href="/" class="va-link size-12 inline-flex-center cursor-pointer z-$yun-z-nav-menu text-$va-c-text" hover="bg-white/80 dark:bg-black/80 op-100" op-80 data-v-e55f25bb><!--[--><div class="size-6 i-ri-home-4-line"></div><!--]--></a><div class="hidden lg:contents" data-v-e55f25bb><!--[--><a href="/links/" class="va-link size-12 inline-flex-center cursor-pointer z-$yun-z-nav-menu text-$va-c-text" hover="bg-white/80 dark:bg-black/80 op-100" op-80 title="友链" data-v-e55f25bb><!--[--><div class="size-6 i-ri-link"></div><!--]--></a><a href="/moments/" class="va-link size-12 inline-flex-center cursor-pointer z-$yun-z-nav-menu text-$va-c-text" hover="bg-white/80 dark:bg-black/80 op-100" op-80 title="时光" data-v-e55f25bb><!--[--><div class="size-6 i-ri-armchair-line"></div><!--]--></a><a href="/tools/" class="va-link size-12 inline-flex-center cursor-pointer z-$yun-z-nav-menu text-$va-c-text" hover="bg-white/80 dark:bg-black/80 op-100" op-80 title="工具" data-v-e55f25bb><!--[--><div class="size-6 i-ri-tools-line"></div><!--]--></a><!--]--></div></div><div class="flex flex-1 flex-center" data-v-e55f25bb><div flex="~ center col h-full" class="nav-menu-title-container cursor-pointer" data-v-e55f25bb><!----><span class="font-light truncate">韶华未既</span></div></div><div class="inline-flex-center justify-end items-center flex-1" data-v-e55f25bb><!-- <template v-if="!app.isMobile && themeConfig.nav">
+          <template v-for="item in themeConfig.nav" :key="item.text">
+            <AppLink
+              v-if="'link' in item"
+              :to="item.link"
+              class="menu-btn inline-flex-center p-2 transition text-$va-c-text"
+              inline-flex cursor="pointer"
+              hover="bg-white/80 dark:bg-black/80"
+              z="$yun-z-menu-btn"
+            >
+              {{ item.text }}
+            </AppLink>
+            <template v-else-if="'items' in item" />
+          </template>
+        </template> --><button class="yun-icon-btn rounded-none! hidden sm:inline-flex" title="切换语言" style="color:var(--va-c-text);" data-v-e55f25bb><div i-ri-translate class="transition transform"></div></button><button type="button" class="yun-icon-btn yun-toggle-dark rounded-none!" title="切换深色模式" aria-label="切换深色模式" data-v-e55f25bb><div i="ri-sun-line dark:ri-moon-line"></div></button><!--[--><button class="yun-search-btn yun-icon-btn yun-search-action popup-trigger" title="搜索"><div i-ri-search-line aria-hidden="true"></div></button><!--[--><!--v-if--><!--]--><!--]--></div></div><!----><!--v-if--><!----><!--[--><div class="yun-bg"></div><!--]--><!----><button type="button" class="back-to-top yun-icon-btn" aria-label="回到顶部" title="回到顶部" tabindex="-1" aria-hidden="true" style="--yun-back-top-progress:0deg;"><div class="back-to-top-arrow" i-ri-arrow-up-s-line aria-hidden="true"></div></button><!--]--><!--[--><!--]--><!----><!--]--><div class="min-h-screen flex flex-col"><!----><div class="mt-12 md:mt-24 yun-layout-wrapper-content yun-layout-wrapper__content"><!--[--><div class="yun-layout-left gap-4 sticky top-$yun-margin-top w-80"><!--[--><!--[--><div class="yun-card flex-center overflow-hidden p-4 min-h-sm" flex="~ col gap-1" min-h="100px" bg="$va-c-bg-light" data-v-57409ff5><!----><!----><div class="yun-card-body relative" w="full" flex="~ col" items="center" data-v-57409ff5><!--[--><div class="site-info gap-1 items-center text-center" flex="~ col" p="t-8"><a href="/about" class="site-author-avatar inline-flex-center"><div class="relative yun-author-avatar"><div class="absolute size-full avatar-bg bg-image-$yun-home-hero-image-background-image filter-blur-2xl op-30"></div><img class="rounded-full size-full bg-white dark:bg-white/20 p-1 m-0 absolute" src="/avatar.jpg" alt="avatar"><span class="site-author-status absolute" title="I am watching you.">👀</span></div></a><a href="/about" class="site-author-name font-black font-serif text-$va-c-text op-80 hover:op-100 flex-center">洛樱</a><a href="/about/site" class="site-name text-lg leading-loose">韶华未既</a><!----><div class="site-description">天才少女洛樱！</div></div><div class="yun-gradient-line my-2 op-20"></div><nav class="site-nav" text-xl mt-2><a href="/archives/" class="post-classify-nav-item gap-1 w-20 p-2 rounded transition op-80" flex="~ col center" title="归档" hover="bg-$va-c-bg-soft op-100"><div flex="~ col" class="text-$va-c-text inline-flex-center gap-1"><!-- Use CSS to toggle icons based on router-link-active class to avoid SSR hydration mismatch --><div class="text-2xl icon-default i-ri-archive-line"></div><div class="text-2xl icon-active i-ri-archive-fill"></div><span class="text-xs">归档</span></div><span class="count text-base text-black/80 dark:text-white/80">33</span></a><a href="/categories/" class="post-classify-nav-item gap-1 w-20 p-2 rounded transition op-80" flex="~ col center" title="分类" hover="bg-$va-c-bg-soft op-100"><div flex="~ col" class="text-$va-c-text inline-flex-center gap-1"><!-- Use CSS to toggle icons based on router-link-active class to avoid SSR hydration mismatch --><div class="text-2xl icon-default i-ri-folder-2-line"></div><div class="text-2xl icon-active i-ri-folder-2-fill"></div><span class="text-xs">分类</span></div><span class="count text-base text-black/80 dark:text-white/80">7</span></a><a href="/tags/" class="post-classify-nav-item gap-1 w-20 p-2 rounded transition op-80" flex="~ col center" title="标签" hover="bg-$va-c-bg-soft op-100"><div flex="~ col" class="text-$va-c-text inline-flex-center gap-1"><!-- Use CSS to toggle icons based on router-link-active class to avoid SSR hydration mismatch --><div class="text-2xl icon-default i-ri-price-tag-3-line"></div><div class="text-2xl icon-active i-ri-price-tag-3-fill"></div><span class="text-xs">标签</span></div><span class="count text-base text-black/80 dark:text-white/80">33</span></a></nav><div class="yun-gradient-line my-2 op-20"></div><div class="links-of-author"><!--[--><a class="links-of-author-item yun-icon-btn" rel="noopener" href="https://github.com/lycatears" title="GitHub" target="_blank" style="color:#6e5494;"><div class="i-ri-github-line icon"></div></a><a class="links-of-author-item yun-icon-btn" rel="noopener" href="https://space.bilibili.com/354634715" title="哔哩哔哩" target="_blank" style="color:#FF8EB3;"><div class="i-ri-bilibili-line icon"></div></a><a class="links-of-author-item yun-icon-btn social-link-invert-in-dark" rel="noopener" href="https://x.com/lycatears" title="Twitter" target="_blank" style="color:black;"><div class="i-ri-twitter-x-fill icon"></div></a><a class="links-of-author-item yun-icon-btn" rel="noopener" href="mailto:lycatears@outlook.com" title="E-Mail (Outlook)" target="_blank" style="color:#8E71C1;"><div class="i-ri-mail-line icon"></div></a><a class="links-of-author-item yun-icon-btn" rel="noopener" href="mailto:lycatears@gmail.com" title="E-Mail (Gmail)" target="_blank" style="color:#C18E71;"><div class="i-ri-mail-line icon"></div></a><!--]--></div><div class="yun-gradient-line my-2 op-20"></div><div class="links flex-center"><!--[--><a href="/links/" class="va-link link-item yun-icon-btn" inline-flex title="我的小伙伴们" style="color:dodgerblue;"><!--[--><div class="i-ri-links-line icon size-6"></div><!--]--></a><a href="/tools/" class="va-link link-item yun-icon-btn" inline-flex title="神秘妙妙工具" style="color:skyblue;"><!--[--><div class="i-ri-tools-line icon size-6"></div><!--]--></a><a href="/moments/" class="va-link link-item yun-icon-btn" inline-flex title="时光" style="color:pink;"><!--[--><div class="i-ri-armchair-line icon size-6"></div><!--]--></a><!--]--></div><!--]--></div><!----></div><!--[--><!--
+    Empty placeholder, meant to be overridden by the user (see demo/yun/components/YunAdBoard.vue).
+    `v-if="false"` renders a comment node instead of a real element: this avoids the SSR hydration
+    crash a raw `<template>` causes (#711), while still adding no gap to the parent flex layout,
+    which an empty `<div>` would (ab57216f).
+  --><!----><!--]--><!--]--><!--]--></div><!----><main class="yun-main lt-md:w-full" flex="~ center"><!--[--><div class="content w-full md:w-3xl lg:w-2xl xl:w-2xl 2xl:w-4xl" flex="~ col grow" p="lt-md:0"><div class="yun-card flex-center overflow-hidden" flex="col" min-h="100px" bg="$va-c-bg-light" m="0" data-v-57409ff5><div class="valaxy-cover yun-cover h-64 md:h-sm" data-v-57409ff5 data-v-1ca9ee18><img src="https://pic.lycatears.space/i/UdhtR08G" alt="" class="valaxy-cover-image" width="640" height="360" loading="lazy" data-v-1ca9ee18><!----><!----></div><!----><div class="yun-card-body relative" w="full" flex="~ col" items="center" data-v-57409ff5><!--[--><!----><div class="mt-8 mb-4"><!--[--><header class="post-header" cover="https://pic.lycatears.space/i/UdhtR08G"><h1 p="2" text="2xl center" font="serif black" style="color:" class="post-title flex-center"><!----><span inline-flex class="leading-none">吉林大学《程序设计基础》模拟考试系统</span></h1></header><!--]--></div><!--[--><!--[--><!--[--><!--[--><!----><div flex="~ center" text="sm" class="post-meta-col post-meta gap-4"><div class="post-time flex items-center gap-4"><span class="posted-time inline-flex-center gap-1" title="发表于2026-12-22 00:03:22"><div class="inline-block" i-ri-calendar-line></div><time class="op-80">2026-12-22</time></span><!----></div><!--[--><!--]--><div class="inline-flex-center gap-4"><div class="inline-flex-center post-counter gap-4"><span class="word-count inline-flex-center gap-1" title="本文字数"><div class="inline-block" i-ri-file-word-line></div><span class="op-80">1.2k</span></span><span class="reading-time inline-flex-center gap-1" title="阅读时长"><div i-ri-timer-line></div><time class="op-80">5m</time></span></div><div class="inline-flex gap-4" text="sm" h="5"><div inline-flex justify="center" items="center" title="阅读次数"><div inline-flex i-ri-eye-line></div><span ml-1 inline-flex class="waline-pageview-count op-80" data-path="/posts/jlu-cpl-mock-exam"></span></div><!----></div><!----></div></div><!--]--><!----><div class="inline-flex mt-2" text="sm" py="1"><a href="/categories?category=%E9%A1%B9%E7%9B%AE" class="transition post-category inline-flex-center text-xs border-$va-c-divider" px-2 h="7" border rounded-full hover="bg-blue-500 text-white"><div m="x-1" inline-flex i-ri-folder-2-line></div><span>项目</span></a><span mx="2"></span><div class="post-tags inline-flex" items="center" gap="1" flex="wrap 1" justify="end"><!--[--><a href="/tags/?tag=%E7%BC%96%E7%A8%8B" class="transition post-tag inline-flex-center text-xs border-$va-c-divider" px-2 h="7" rounded-full border hover="bg-blue-500"><span>编程</span></a><a href="/tags/?tag=%E8%80%83%E8%AF%95" class="transition post-tag inline-flex-center text-xs border-$va-c-divider" px-2 h="7" rounded-full border hover="bg-blue-500"><span>考试</span></a><a href="/tags/?tag=%E5%90%89%E6%9E%97%E5%A4%A7%E5%AD%A6" class="transition post-tag inline-flex-center text-xs border-$va-c-divider" px-2 h="7" rounded-full border hover="bg-blue-500"><span>吉林大学</span></a><!--]--></div></div><!--]--><!--]--><!--]--><div p="x-4 b-8" class="sm:px-6 lg:px-12 xl:px-16" w="full"><!--[--><!--]--><!--[--><!-- <Transition appear> --><article class="markdown-body"><!--[--><!----><!----><!--[--><!--]--><!--[--><h2 id="概述" tabindex="-1">概述 <a class="header-anchor" href="#概述" aria-label="Permalink to &quot;概述&quot;">​</a></h2><blockquote><p>非吉林大学官方，与吉林大学校本级或下属学院无关。实际考试请以当年课程文档为准。</p></blockquote><p><a href="https://github.com/lycatears/jlu-cpl-mockexam" target="_blank" rel="noreferrer">JLU-CPL-mockexam</a> 项目是一款模拟吉林大学计算机学院、软件学院、人工智能学院《程序设计基础》课程上机考试的模拟考试系统。</p><figure><img src="https://pic.lycatears.space/i/7zKaL1pK" alt="首页" loading="lazy" decoding="async"></figure><h3 id="适用对象" tabindex="-1">适用对象 <a class="header-anchor" href="#适用对象" aria-label="Permalink to &quot;适用对象&quot;">​</a></h3><p>吉林大学计算机相关专业的大一本科生，或者转专业需要补修的同学。只要你的课表上有《程序设计基础》并且需要去王湘浩楼上机考试，那这个模拟考试系统就是给你定制的。</p><h3 id="本地优先" tabindex="-1">本地优先 <a class="header-anchor" href="#本地优先" aria-label="Permalink to &quot;本地优先&quot;">​</a></h3><ul><li>所有数据均存储在本地，编译运行也在你自己的电脑上，使用你自己的工具链，不会泄露练习记录。</li><li>开箱即用，点几个下一步就能安装，不需要配置 .NET、NodeJS 或者 Python 环境。（注：开学的时候应该都会让你们安装 <a href="https://www.codeblocks.org/" target="_blank" rel="noreferrer">CodeBlocks</a>，用它提供的 GNU 工具链最好。如果模拟考试系统找不到工具链，在 CodeBlocks 安装路径搜索 <code>gcc.exe</code>，填写它所在的路径即可）</li></ul><figure><img src="https://pic.lycatears.space/i/UuqS8pTf" alt="手动指定路径" loading="lazy" decoding="async"></figure><h3 id="题库" tabindex="-1">题库 <a class="header-anchor" href="#题库" aria-label="Permalink to &quot;题库&quot;">​</a></h3><ul><li>适配本校考试范围：函数、数组、指针、递归、结构体、链表，一应俱全。</li><li>目前包括 99 道试题：55 道校内资料习题，4 道回忆版习题，40 道 AI 生成习题（根据其他题目和平时作业生成）。</li><li>尽可能模仿考试时的题面，还原考场氛围。</li></ul><figure><img src="https://pic.lycatears.space/i/ad3iGO2M" alt="提交" loading="lazy" decoding="async"></figure><h3 id="无监考系统" tabindex="-1">无监考系统 <a class="header-anchor" href="#无监考系统" aria-label="Permalink to &quot;无监考系统&quot;">​</a></h3><p>本地优先，没有考试监控系统。这就意味着你需要为自己的所有练习负全部责任。在模拟考试中作弊没有意义，问一问自己：你现在用 AI 生成的代码，正式考试的时候你还写得出来吗？</p><h2 id="下载" tabindex="-1">下载 <a class="header-anchor" href="#下载" aria-label="Permalink to &quot;下载&quot;">​</a></h2><ul><li>GitHub：<a href="https://github.com/lycatears/jlu-cpl-mockexam" target="_blank" rel="noreferrer">https://github.com/lycatears/jlu-cpl-mockexam</a> （推荐，更新最快）</li><li>蓝奏云：<a href="https://wwarm.lanzouv.com/i6TkO4kfppid" target="_blank" rel="noreferrer">https://wwarm.lanzouv.com/i6TkO4kfppid</a></li><li>百度网盘：<a href="https://pan.baidu.com/s/1xfTZ5SqJmpqEvET4ZmuNsg?pwd=1145" target="_blank" rel="noreferrer">https://pan.baidu.com/s/1xfTZ5SqJmpqEvET4ZmuNsg?pwd=1145</a></li></ul><h2 id="发展方向" tabindex="-1">发展方向 <a class="header-anchor" href="#发展方向" aria-label="Permalink to &quot;发展方向&quot;">​</a></h2><ul class="contains-task-list"><li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> <s>目前首页是三套固定试卷+随机抽题试卷，计划今后优化为 固定套卷+自主组卷+随机抽题 三种模式。</s>（1.1.0 版本完成）</li><li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> 字体和界面比较丑，看起来不协调，后续会进行优化。</li><li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> 添加一些数据大屏之类的东西，虽然没啥用，但是很好玩。</li><li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> 考试规则还不够灵活，随机抽题难度目前没有很好的控制。</li></ul><h2 id="一点碎碎念" tabindex="-1">一点碎碎念 <a class="header-anchor" href="#一点碎碎念" aria-label="Permalink to &quot;一点碎碎念&quot;">​</a></h2><p>吉大计软人的 C 语言考试是极具特色的，没有纸面上的考试，没有平时分捞人，所有成绩都由慕课和考试决定。在我上大一的时候，上机考试是一件非常恐怖的事情。</p><ul><li>实时排位赛，机房前面大屏幕滚榜，绿色代表 AK。你知道你刚做完第一题就发现有个人绿了是什么心情吗。。。</li><li>每次错误提交会得到一次20分钟罚时，慎之又慎。</li><li>机房的 IDE 有问题，经常卡死闪退。。。卡死了你就只能干等着。</li><li>得分看排名，不过有一定的保底分。除非你真的一道题都没做出来，否则基本不用担心挂科，但是对于刚从高三走出来的大学生，打击还是很大的。</li></ul><p>我在大一的时候其实很希望多得到一些练习的机会，不知道是不是个人性格的原因，总之凡事总是觉得心里没底。毕业之后看到学弟学妹们也经历着同样的考试，我萌生了一个想法：自己补全这一块缺失的拼图。</p><p>对于没有 OI 基础的同学来说，刷传统的算法题容易被大神们吓得眩晕瘫坐，仿佛看到原子弹爆炸，因为我自己就是这么过来的。2022年我接触到了蓝桥杯，当时的我并不知道蓝桥杯究竟是什么难度。我就按照官方首页上的题库一道一道刷下去，有很多题都卡住了，看看题解又全是自己看不懂的语法和数据结构……后来才知道要按照分类去刷。</p><p>总之，我希望为后来者提供更踏实平坦的道路。</p><h2 id="致谢" tabindex="-1">致谢 <a class="header-anchor" href="#致谢" aria-label="Permalink to &quot;致谢&quot;">​</a></h2><p>感谢26级同学提供部分真题！</p><!--]--><!--]--><!----><!----></article><!-- </Transition> --><!--]--><!--[--><!--[--><!--[--><!----><ul class="post-copyright" m="y-4"><li class="post-copyright-author"><strong>本文作者：</strong><span>洛樱</span></li><li class="post-copyright-link"><strong>本文链接：</strong><a href="https://lycatears.github.io/posts/jlu-cpl-mock-exam" target="_blank" title="本文链接">https://lycatears.github.io/posts/jlu-cpl-mock-exam</a></li><li class="post-copyright-license"><strong>版权声明：</strong><span>本博客所有文章除特别声明外，均默认采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" target="_blank" rel="noopener" title="CC BY-NC-SA 4.0 ">CC BY-NC-SA</a> 许可协议。</span></li></ul><!--]--><!--]--><!--]--></div><!--]--></div><!----></div><!--[--><!--]--><!--[--><div class="post-nav"><div class="post-nav-item"><a href="/posts/back-from-hell" class="post-nav-prev" title="深渊浮沉录：2026年度总结"><div class="icon" i-ri-arrow-left-s-line></div><span class="title truncate" text="sm">深渊浮沉录：2026年度总结</span></a></div><div class="post-nav-item"><a href="/posts/physical-ai" class="post-nav-next" title="「如果我在千禧年的电脑城占过一格货架」"><span class="title truncate" text="sm">「如果我在千禧年的电脑城占过一格货架」</span><div class="icon" i-ri-arrow-right-s-line></div></a></div></div><!--]--><!--[--><!--]--><!--[--><div class="yun-card flex-center overflow-hidden comment yun-comment sm:p-6 lg:px-12 xl:px-16" flex="col" min-h="100px" bg="$va-c-bg-light" w="full" p="4" data-v-57409ff5><!----><!----><div class="yun-card-body relative" w="full" flex="~ col" items="center" data-v-57409ff5><!--[--><!----><!--]--></div><!----></div><!--]--><!--[--><!--
+    Empty placeholder, meant to be overridden by the user (see demo/yun/components/YunAdBoard.vue).
+    `v-if="false"` renders a comment node instead of a real element: this avoids the SSR hydration
+    crash a raw `<template>` causes (#711), while still adding no gap to the parent flex layout,
+    which an empty `<div>` would (ab57216f).
+  --><!----><!--]--><!--[--><!--]--><!--[--><!--]--></div><!--]--></main><!--[--><!----><!----><!----><!--]--><!--]--></div><footer flex="~ col" class="relative yun-footer va-footer px-4 py-4 pt-0 text-$va-c-text-light w-full mt-14" bg="white dark:$va-c-bg-soft" text="center sm"><div class="yun-cloud absolute top--10 left-0 right-0"><svg class="waves" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto"><defs><path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" fill="var(--yun-c-cloud)"></path></defs><g class="parallax"><use xlink:href="#gentle-wave" x="48" y="0"></use><use xlink:href="#gentle-wave" x="48" y="3"></use><use xlink:href="#gentle-wave" x="48" y="5"></use><use xlink:href="#gentle-wave" x="48" y="7"></use></g></svg></div><!----><div class="copyright flex justify-center items-center gap-2" p="1"><span> © <!----> 2026</span><a class="animate-pulse inline-flex" href="https://github.com/lycatears" target="_blank" title="洛樱的GitHub"><div class="i-ri-cloud-line"></div></a><span>洛樱</span></div><div class="powered" m="2"><span>由 <a href="https://github.com/YunYouJun/valaxy.git" target="_blank" rel="noopener">Valaxy</a> <span class="op-60">v1.1.0</span> 驱动</span><span mx-1>|</span><span><span>主题</span><span mx-1>-</span><a href="https://github.com/YunYouJun/valaxy.git" title="valaxy-theme-yun" target="_blank">Yun</a><span class="ml-1 op-60">v1.1.0</span></span></div><!--[--><!--]--><div class="yun-footer-gradient"></div></footer></div><!--]--></div><script>window.__INITIAL_STATE__='{"pinia":{"yun-app":{"bannerAnimationDone":false},"app":{"showLoading":true},"site":{},"routerStore":{}}}'</script><script type="application/ld+json" data-hid="schema-org-graph">{"@context":"https://schema.org","@graph":[{"@id":"https://lycatears.github.io/#identity","@type":"Person","name":"洛樱","url":"https://lycatears.github.io/","image":{"@id":"https://lycatears.github.io/#/schema/image/1"},"sameAs":["https://github.com/lycatears","https://space.bilibili.com/354634715","https://x.com/lycatears","mailto:lycatears@outlook.com","mailto:lycatears@gmail.com"]},{"@id":"https://lycatears.github.io/#website","@type":"WebSite","dateModified":"2026-12-22T00:03:22.000Z","datePublished":"2026-12-22T00:03:22.000Z","inLanguage":"zh-CN","name":"吉林大学《程序设计基础》模拟考试系统","url":"https://lycatears.github.io/","publisher":{"@id":"https://lycatears.github.io/#identity"}},{"@id":"https://lycatears.github.io/posts/jlu-cpl-mock-exam#webpage","@type":"WebPage","dateModified":"2026-12-22T00:03:22.000Z","datePublished":"2026-12-22T00:03:22.000Z","description":"天才少女洛樱！","name":"吉林大学《程序设计基础》模拟考试系统","url":"https://lycatears.github.io/posts/jlu-cpl-mock-exam","isPartOf":{"@id":"https://lycatears.github.io/#website"},"potentialAction":[{"@type":"ReadAction","target":["https://lycatears.github.io/posts/jlu-cpl-mock-exam"]}]},{"@id":"https://lycatears.github.io/posts/jlu-cpl-mock-exam#article","dateModified":"2026-12-22T00:03:22.000Z","datePublished":"2026-12-22T00:03:22.000Z","headline":"吉林大学《程序设计基础》模拟考试系统","inLanguage":"zh-CN","thumbnailUrl":"https://pic.lycatears.space/i/UdhtR08G","@type":["Article","BlogPosting"],"author":{"@id":"https://lycatears.github.io/#/schema/person/1"},"image":{"@id":"https://lycatears.github.io/#/schema/image/2"},"isPartOf":{"@id":"https://lycatears.github.io/posts/jlu-cpl-mock-exam#webpage"},"mainEntityOfPage":{"@id":"https://lycatears.github.io/posts/jlu-cpl-mock-exam#webpage"},"publisher":{"@id":"https://lycatears.github.io/#identity"}},{"@id":"https://lycatears.github.io/#/schema/person/1","@type":"Person","name":"洛樱","url":"https://valaxy.site"},{"@id":"https://lycatears.github.io/#/schema/image/1","@type":"ImageObject","contentUrl":"https://lycatears.github.io/avatar.jpg","inLanguage":"zh-CN","url":"https://lycatears.github.io/avatar.jpg"},{"@id":"https://lycatears.github.io/#/schema/image/2","@type":"ImageObject","contentUrl":"https://pic.lycatears.space/i/UdhtR08G","inLanguage":"zh-CN","url":"https://pic.lycatears.space/i/UdhtR08G"}]}</script>
+  <div id="valaxy-teleports"></div>
+  
+</body>
+</html>
