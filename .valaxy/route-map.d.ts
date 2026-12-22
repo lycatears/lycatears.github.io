@@ -136,6 +136,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/posts/back-from-hell': RouteRecordInfo<
+      '/posts/back-from-hell',
+      '/posts/back-from-hell',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/calculus-a2-joke': RouteRecordInfo<
       '/posts/calculus-a2-joke',
       '/posts/calculus-a2-joke',
@@ -146,6 +153,13 @@ declare module 'vue-router/auto-routes' {
     '/posts/calculus-a3-2024': RouteRecordInfo<
       '/posts/calculus-a3-2024',
       '/posts/calculus-a3-2024',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/calculus-review': RouteRecordInfo<
+      '/posts/calculus-review',
+      '/posts/calculus-review',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -265,6 +279,13 @@ declare module 'vue-router/auto-routes' {
     '/posts/java-review-notes': RouteRecordInfo<
       '/posts/java-review-notes',
       '/posts/java-review-notes',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/jlu-cpl-mock-exam': RouteRecordInfo<
+      '/posts/jlu-cpl-mock-exam',
+      '/posts/jlu-cpl-mock-exam',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -675,6 +696,14 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'pages/posts/back-from-hell.md': {
+      routes:
+        | '/posts/back-from-hell'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'pages/posts/calculus-a2-joke.md': {
       routes:
         | '/posts/calculus-a2-joke'
@@ -686,6 +715,14 @@ declare module 'vue-router/auto-routes' {
     'pages/posts/calculus-a3-2024.md': {
       routes:
         | '/posts/calculus-a3-2024'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/posts/calculus-review.md': {
+      routes:
+        | '/posts/calculus-review'
       views:
         | never
       pathParamNames:
@@ -822,6 +859,14 @@ declare module 'vue-router/auto-routes' {
     'pages/posts/java-review-notes.md': {
       routes:
         | '/posts/java-review-notes'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'pages/posts/jlu-cpl-mock-exam.md': {
+      routes:
+        | '/posts/jlu-cpl-mock-exam'
       views:
         | never
       pathParamNames:
