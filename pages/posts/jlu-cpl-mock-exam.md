@@ -11,6 +11,8 @@ tags:
   - 吉林大学
 ---
 ## 概述
+> 非吉林大学官方，与吉林大学校本级或下属学院无关。实际考试请以当年课程文档为准。
+
 [JLU-CPL-mockexam](https://github.com/lycatears/jlu-cpl-mockexam) 项目是一款模拟吉林大学计算机学院、软件学院、人工智能学院《程序设计基础》课程上机考试的模拟考试系统。
 
 ![首页](https://pic.lycatears.space/i/7zKaL1pK)
@@ -20,7 +22,9 @@ tags:
 
 ### 本地优先
 - 所有数据均存储在本地，编译运行也在你自己的电脑上，使用你自己的工具链，不会泄露练习记录。
-- 开箱即用，点几个下一步就能安装，不需要配置 .NET、NodeJS 或者 Python 环境。（注：开学的时候应该都会让你们安装 [CodeBlocks](https://www.codeblocks.org/)，用它提供的 GNU 工具链最好。如果模拟考试系统找不到工具链，在 CodeBlocks 安装路径搜索 `gcc.exe`，填写它所在的目录即可）
+- 开箱即用，点几个下一步就能安装，不需要配置 .NET、NodeJS 或者 Python 环境。（注：开学的时候应该都会让你们安装 [CodeBlocks](https://www.codeblocks.org/)，用它提供的 GNU 工具链最好。如果模拟考试系统找不到工具链，在 CodeBlocks 安装路径搜索 `gcc.exe`，填写它所在的路径即可）
+
+![手动指定路径](https://pic.lycatears.space/i/UuqS8pTf)
 
 ### 题库
 - 适配本校考试范围：函数、数组、指针、递归、结构体、链表，一应俱全。
